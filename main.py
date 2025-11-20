@@ -153,16 +153,21 @@ def chatbot_response(user_input, use_speech=True):
 
     # wordnet synonym match
     for word in tokens:
-        for syn in wordnet.synsets(word):
-            for lemma in syn.lemmas():
-                name = lemma.name().lower()
-                if name in responses:
-                    reply = random.choice(responses[name])
-                    if not use_speech: bot_typing()
-                    print("\nBot:", reply)
-                    if use_speech: speak(reply)
-                    log_conversation(user_input, reply)
-                    return
+    # Get synsets for the word
+        synsets = wordnet.synsets(word)
+    
+        if synsets:
+            for syn in synsets:
+                for lemma in syn.lemmas():
+                    name = lemma.name().lower()  # Safely access lemma name
+                    if name in responses:
+                        reply = random.choice(responses[name])
+                        if not use_speech: bot_typing()
+                        print("\nBot:", reply)
+                        if use_speech: speak(reply)
+                        log_conversation(user_input, reply)
+                        return
+
 
     # Perplexity → OpenAI fallback
     reply = get_perplexity_response(user_input) or get_openai_fallback(user_input)
