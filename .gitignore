@@ -1,76 +1,20 @@
-# Environment variables (NEVER commit API keys!)
-*.env
+# Environment variables
 API.env
-.env
-.env.local
+*.env
 
 # Python cache
 __pycache__/
-*.py[cod]
-*$py.class
 *.pyc
 *.pyo
-*.pyd
-.Python
 
-# Virtual environments
-venv/
-env/
-ENV/
-.venv
-venv.bak/
-env.bak/
-
-# Log files
-*.log
+# Logs
 chat_log.jsonl
-*.log.*
-logs/
+*.log
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*.sublime-project
-*.sublime-workspace
+# Virtual environment
+venv/
+.env/
 
 # OS files
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-Desktop.ini
-
-# Machine Learning / Model cache (if any in project)
-models/
-*.pkl
-*.h5
-*.model
-.cache/
-transformers_cache/
-huggingface_cache/
-
-# NLTK data (downloaded automatically, don't commit)
-nltk_data/
-
-# Database files
-*.sqlite
-*.sqlite3
-*.db
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
-# pytest
-.pytest_cache/
-.coverage
-htmlcov/
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
